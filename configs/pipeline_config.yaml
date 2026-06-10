@@ -1,0 +1,19 @@
+# HitaVir Tech Pipeline Configuration
+pipeline:
+  name: batch-etl-pipeline
+  version: 1.0.0
+  schedule: "0 6 * * *"
+
+source:
+  type: postgres
+  host: db.hitavir.tech
+  database: raw_data
+
+destination:
+  type: s3
+  bucket: hitavir-warehouse
+  prefix: processed/
+
+quality:
+  null_threshold: 0.05
+  duplicate_check: true
